@@ -1,0 +1,1116 @@
+/* --------------------------------------------------------------------------
+   SORA COFFEE - LANDING PAGE 
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Brand Colors */
+  --color-sky: #55A3D8;
+  --color-mist: #99B5D1;
+  --color-cloud-light: #FFFFFF;
+  /* Pure White */
+  --color-cloud-dark: #DFD6CC;
+  /* Cloud White / Linen */
+  --color-sage: #5F8471;
+  --color-midnight: #243B53;
+  /* Deep Midnight Blue for typography & primary solids */
+  --color-white: #ffffff;
+
+  /* Transparency/Overlays */
+  --overlay-dark: rgba(36, 59, 83, 0.45);
+  --border-light: rgba(36, 59, 83, 0.08);
+  --border-medium: rgba(36, 59, 83, 0.15);
+
+  /* Spacing Scale (8px Grid) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-xxl: 80px;
+  --space-xxxl: 120px;
+  --space-viewport-padding: 48px;
+
+  /* Layout Widths */
+  --max-width-site: 1440px;
+  --max-width-content: 1200px;
+  --max-width-editorial: 960px;
+  --max-width-narrow: 560px;
+
+  /* Typography Pairing */
+  --font-serif: "Recoleta", Georgia, serif;
+  --font-sans: "Avenir", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography Scale */
+  --font-size-hero-title: clamp(3rem, 6vw, 5.5rem);
+  --font-size-section-title: clamp(2.25rem, 4vw, 3.5rem);
+  --font-size-editorial-title: clamp(1.85rem, 3.5vw, 2.75rem);
+  --font-size-h3: clamp(1.25rem, 2.5vw, 1.85rem);
+  --font-size-body: 1.05rem;
+  --font-size-small: 0.9rem;
+  --font-size-tiny: 0.75rem;
+
+  /* Line Heights */
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.8;
+}
+
+/* --- Base & Reset --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cloud-light);
+  color: var(--color-midnight);
+  line-height: var(--line-height-normal);
+  font-size: var(--font-size-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Container Classes --- */
+.container {
+  width: 100%;
+  max-width: var(--max-width-site);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-viewport-padding);
+  padding-right: var(--space-viewport-padding);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--max-width-narrow);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container-editorial {
+  width: 100%;
+  max-width: var(--max-width-editorial);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Interactive Elements & Buttons --- */
+.sora-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-xl);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  backdrop-filter: blur(12px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sora-btn-outline:hover {
+  border-color: var(--color-white);
+  background-color: var(--color-white);
+  color: var(--color-midnight);
+  transform: translateY(-2px);
+}
+
+.sora-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-xl);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-white);
+  background-color: var(--color-midnight);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sora-btn-solid:hover {
+  background-color: var(--color-sage);
+  transform: translateY(-2px);
+}
+
+.sora-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-midnight);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  margin-top: var(--space-sm);
+  transition: transform 0.3s ease;
+}
+
+.sora-link-arrow:hover {
+  transform: translateX(6px);
+}
+
+.sora-link-underline {
+  display: inline-block;
+  color: var(--color-midnight);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-midnight);
+  transition: border-color 0.3s ease;
+}
+
+.sora-link-underline:hover {
+  border-color: var(--color-sage);
+}
+
+.sora-input {
+  width: 100%;
+  padding: var(--space-sm) 0;
+  border: none;
+  border-bottom: 1px solid var(--border-medium);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  color: var(--color-midnight);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.sora-input::placeholder {
+  color: rgba(36, 59, 83, 0.4);
+}
+
+.sora-input:focus {
+  border-color: var(--color-midnight);
+}
+
+/* --- Section 0: Floating Navigation --- */
+.site-nav {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - var(--space-xl) * 2);
+  max-width: var(--max-width-content);
+  height: 72px;
+  /* Increased to support a larger logo */
+  background-color: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(36, 59, 83, 0.08);
+  border-radius: 9999px;
+  box-shadow: 0 4px 30px rgba(36, 59, 83, 0.03);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-nav.scrolled {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-color: rgba(36, 59, 83, 0.12);
+  box-shadow: 0 10px 40px rgba(36, 59, 83, 0.05);
+  height: 64px;
+}
+
+/* Hidden State on Scroll Down */
+.site-nav.nav-hidden {
+  transform: translate(-50%, -120px);
+}
+
+.site-nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 var(--space-lg);
+}
+
+/* Logo Swap Container - Increased by 30-40% */
+.logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  height: 32px;
+  width: 120px;
+}
+
+.logo-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: auto;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo-img-white {
+  opacity: 0;
+  /* Over dark: not active over bright hero */
+}
+
+.logo-img-black {
+  opacity: 1;
+  /* Over light: active over bright hero & light pages */
+}
+
+.nav-links {
+  display: flex;
+  gap: var(--space-xl);
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--color-midnight);
+  font-size: var(--font-size-small);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 4px;
+  transition: opacity 0.3s ease;
+  opacity: 0.85;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-white);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* --- Brand Symbols (Stamps / Details) --- */
+.hero-symbol-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25vw;
+  max-width: 320px;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-symbol-bg img {
+  width: 100%;
+  height: auto;
+}
+
+.philosophy-symbol {
+  width: 28px;
+  height: 28px;
+  margin-bottom: var(--space-sm);
+  opacity: 0.7;
+}
+
+.philosophy-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.products-symbol {
+  width: 24px;
+  height: 24px;
+  margin-top: var(--space-sm);
+  opacity: 0.5;
+  display: inline-block;
+}
+
+.products-symbol img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.newsletter-symbol-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.newsletter-symbol-bg img {
+  width: 100%;
+  height: auto;
+}
+
+/* --- Section 1: Hero (Cinematic Immersive) --- */
+.hero-immersive {
+  height: 100vh;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 0%);
+  z-index: 1;
+}
+
+.hero-immersive-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: var(--max-width-editorial);
+  padding: 0 var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--color-midnight);
+  transform: translateY(50px);
+}
+
+.hero-immersive-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-hero-title);
+  line-height: var(--line-height-tight);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+  margin-bottom: var(--space-xxs);
+}
+
+.hero-immersive-subheading {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  max-width: 600px;
+  line-height: var(--line-height-normal);
+  color: var(--color-white);
+  opacity: 0.85;
+  margin-bottom: var(--space-md);
+}
+
+/* --- Section 2: Brand Philosophy Magazine Spread --- */
+.philosophy-spread {
+  padding-top: var(--space-xxxl);
+  padding-bottom: var(--space-xxxl);
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-cloud-dark);
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--space-xxl);
+  align-items: center;
+}
+
+/* Editorial Offset Image Grid */
+.philosophy-visuals {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  height: 520px;
+}
+
+.philosophy-main-image-wrap {
+  grid-column: 1 / 10;
+  grid-row: 1 / 11;
+  height: 100%;
+  overflow: hidden;
+}
+
+.philosophy-main-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.philosophy-sub-images {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.philosophy-sub-image-wrap {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(36, 59, 83, 0.12);
+  pointer-events: auto;
+  transition: transform 0.4s ease;
+}
+
+.philosophy-sub-image-wrap:hover {
+  transform: scale(1.03);
+}
+
+.philosophy-sub-image-wrap.sub-1 {
+  width: 32%;
+  aspect-ratio: 1 / 1;
+  top: 10%;
+  right: 0;
+  z-index: 2;
+}
+
+.philosophy-sub-image-wrap.sub-2 {
+  width: 28%;
+  aspect-ratio: 1 / 1;
+  bottom: -5%;
+  right: 12%;
+  z-index: 3;
+}
+
+.editorial-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Philosophy Text column */
+.philosophy-editorial-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: var(--space-xl);
+  gap: var(--space-md);
+}
+
+.editorial-label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-tiny);
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+}
+
+.editorial-heading {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-section-title);
+  line-height: var(--line-height-tight);
+  font-weight: 300;
+}
+
+.editorial-body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  color: var(--color-midnight);
+  opacity: 0.85;
+  line-height: var(--line-height-relaxed);
+}
+
+/* --- Section 3: Atmospheric Divider --- */
+.atmospheric-divider {
+  height: 55vh;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+}
+
+.divider-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.divider-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.divider-heading {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-editorial-title);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  opacity: 0%;
+}
+
+/* --- Section 4: Product Collection (Gallery Style) --- */
+.products-gallery {
+  padding-top: var(--space-xxxl);
+  padding-bottom: var(--space-xxxl);
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-cloud-dark);
+}
+
+.gallery-intro {
+  margin-bottom: var(--space-xxl);
+  text-align: left;
+}
+
+.gallery-label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-tiny);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.gallery-heading {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-editorial-title);
+  font-weight: 300;
+}
+
+.product-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+}
+
+.product-gallery-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.product-img-frame {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--color-cloud-dark);
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Conceptual product design blocks (quota workaround / gallery concept) */
+.conceptual-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-lg);
+  border: 1px solid var(--border-light);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.conceptual-circle {
+  width: 45%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  margin-bottom: var(--space-md);
+  opacity: 0.85;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.conceptual-mark {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-tiny);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
+
+/* Palette Specific Tiles */
+.tile-sage {
+  background-color: var(--color-sage);
+  color: var(--color-cloud-light);
+}
+
+.tile-sage .conceptual-circle {
+  background-color: var(--color-mist);
+}
+
+.tile-midnight {
+  background-color: var(--color-midnight);
+  color: var(--color-cloud-light);
+}
+
+.tile-midnight .conceptual-circle {
+  background-color: var(--color-sky);
+}
+
+.tile-mist {
+  background-color: var(--color-mist);
+  color: var(--color-midnight);
+}
+
+.tile-mist .conceptual-circle {
+  background-color: var(--color-cloud-light);
+}
+
+/* Circle contrast fills */
+.circle-mist {
+  background-color: var(--color-mist);
+}
+
+.circle-sky {
+  background-color: var(--color-sky);
+}
+
+.circle-white {
+  background-color: var(--color-white);
+}
+
+/* Gallery Card Hover Effects */
+.product-gallery-card:hover .product-img-frame {
+  transform: translateY(-4px);
+}
+
+.product-gallery-card:hover .product-gallery-img {
+  transform: scale(1.05);
+}
+
+.product-gallery-card:hover .conceptual-circle {
+  transform: scale(1.1) rotate(15deg);
+}
+
+.product-gallery-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-body);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+/* --- Section 5 & 6: Editorial Stories --- */
+.editorial-story {
+  padding-top: var(--space-xxxl);
+  padding-bottom: var(--space-xxxl);
+  border-bottom: 1px solid var(--color-cloud-dark);
+}
+
+#story-roasting-section {
+  background-color: var(--color-white);
+}
+
+#story-ritual-section {
+  background-color: var(--color-cloud-dark);
+}
+
+.story-grid-layout {
+  display: grid;
+  grid-template-columns: 1.125fr 0.875fr;
+  gap: var(--space-xxl);
+  align-items: center;
+}
+
+.story-image-side {
+  width: 100%;
+}
+
+.story-image-frame {
+  overflow: hidden;
+  width: 100%;
+}
+
+.story-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-image-frame:hover .story-img {
+  transform: scale(1.02);
+}
+
+.story-text-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: 0 var(--space-md);
+}
+
+.story-label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-tiny);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-sage);
+}
+
+.story-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-editorial-title);
+  font-weight: 300;
+  line-height: var(--line-height-tight);
+}
+
+.story-paragraph {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  color: var(--color-midnight);
+  opacity: 0.8;
+  line-height: var(--line-height-relaxed);
+}
+
+/* Story Horizontally Flipped styling */
+.story-flipped .story-grid-layout {
+  grid-template-columns: 0.875fr 1.125fr;
+}
+
+.story-flipped .story-text-side {
+  grid-column: 1;
+}
+
+.story-flipped .story-image-side {
+  grid-column: 2;
+}
+
+/* --- Section 7: Newsletter (Zen Ritual) --- */
+.newsletter-ritual {
+  position: relative;
+  padding-top: var(--space-xxxl);
+  padding-bottom: var(--space-xxxl);
+  background-color: transparent;
+  padding: 0;
+  color: var(--color-white);
+  overflow: hidden;
+  text-align: center;
+}
+
+.newsletter-ritual .newsletter-ritual-title {
+  color: var(--color-midnight);
+}
+
+.newsletter-ritual .newsletter-ritual-text {
+  color: var(--color-midnight);
+  opacity: 0.85;
+}
+
+.newsletter-ritual .sora-input {
+  color: var(--color-midnight);
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+.newsletter-ritual .sora-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.newsletter-ritual .sora-input:focus {
+  border-color: var(--color-white);
+}
+
+.newsletter-ritual .sora-btn-solid {
+  background-color: var(--color-sky);
+  color: var(--color-white);
+}
+
+.newsletter-ritual .sora-btn-solid:hover {
+  background-color: var(--color-mist);
+  color: var(--color-midnight);
+}
+
+/* Minimalist Logo-Inspired Background Pattern */
+.newsletter-pattern-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.05;
+  background-image: radial-gradient(var(--color-midnight) 1.5px, transparent 1.5px),
+    radial-gradient(var(--color-midnight) 1.5px, transparent 1.5px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.newsletter-ritual-card {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 0 var(--space-sm);
+}
+
+.newsletter-ritual-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-editorial-title);
+  font-weight: 300;
+  color: var(--color-midnight);
+}
+
+.newsletter-ritual-text {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  color: var(--color-midnight);
+  opacity: 0.8;
+  max-width: 460px;
+  line-height: var(--line-height-relaxed);
+}
+
+.newsletter-ritual-form {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.newsletter-ritual-form .sora-input {
+  flex-grow: 1;
+  border-bottom-color: var(--color-midnight);
+}
+
+/* --- Section 8: Footer (Minimalist) --- */
+.site-footer {
+  padding-top: var(--space-xxl);
+  padding-bottom: var(--space-xl);
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-cloud-dark);
+}
+
+.footer-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-xl);
+}
+
+.footer-brand-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* Footer Brand and Logo Styling */
+.footer-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 24px;
+  margin-bottom: var(--space-xs);
+}
+
+.footer-logo-img {
+  height: 300%;
+  width: auto;
+}
+
+.footer-symbol-img {
+  height: 0%;
+  width: auto;
+}
+
+.footer-tagline {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  color: var(--color-midnight);
+  opacity: 0.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer-nav-side {
+  display: flex;
+  gap: var(--space-xxl);
+}
+
+.footer-links-list,
+.footer-social-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer-links-list a,
+.footer-social-list a {
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-small);
+  color: var(--color-midnight);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.footer-links-list a:hover,
+.footer-social-list a:hover {
+  opacity: 1;
+}
+
+.footer-bottom-row {
+  border-top: 1px solid var(--border-light);
+  padding-top: var(--space-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-tiny);
+  color: var(--color-midnight);
+  opacity: 0.5;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1024px) {
+  :root {
+    --space-viewport-padding: 32px;
+  }
+
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .philosophy-editorial-text {
+    padding-left: 0;
+  }
+
+  .philosophy-visuals {
+    height: 480px;
+  }
+
+  .product-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .story-grid-layout,
+  .story-flipped .story-grid-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .story-flipped .story-text-side,
+  .story-flipped .story-image-side {
+    grid-column: unset;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --space-viewport-padding: 24px;
+    --space-xxxl: 80px;
+  }
+
+  .site-nav {
+    height: 80px;
+  }
+
+  .nav-links {
+    display: none;
+    /* Hide primary links on mobile, or keep simple toggle */
+  }
+
+  .hero-immersive-title {
+    font-size: 3rem;
+  }
+
+  .philosophy-visuals {
+    height: 400px;
+  }
+
+  .philosophy-sub-image-wrap.sub-1 {
+    width: 38%;
+  }
+
+  .philosophy-sub-image-wrap.sub-2 {
+    width: 34%;
+    right: 5%;
+  }
+
+  .atmospheric-divider {
+    height: 40vh;
+  }
+
+  .product-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .newsletter-ritual-form {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .footer-top-row {
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .footer-nav-side {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+}
